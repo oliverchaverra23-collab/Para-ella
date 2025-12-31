@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti, mi niña</title>
+<style>
+  body {
+    background: #fdfcfb;
+    background-image: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  /* Animación de entrada de la carta */
+  .carta {
+    background: #ffffff;
+    max-width: 600px;
+    width: 85%;
+    padding: 50px;
+    border-radius: 2px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    line-height: 1.8;
+    color: #444;
+    position: relative;
+    animation: fadeIn 3s ease-in-out;
+    border: 1px solid #f0f0f0;
+    z-index: 2;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    text-align: center;
+    color: #b08968;
+    font-weight: normal;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+  }
+
+  p {
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    text-align: justify;
+  }
+
+  .resaltado {
+    color: #b08968;
+    font-weight: bold;
+  }
+
+  .firma {
+    margin-top: 40px;
+    font-style: italic;
+    text-align: right;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+  }
+
+  .corazon {
+    text-align: center;
+    font-size: 28px;
+    margin: 20px 0;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  /* Botón de Música */
+  .music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #b08968;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: transform 0.3s;
+  }
+
+  .music-control:hover {
+    transform: scale(1.1);
+  }
+
+  .music-control span {
+    font-size: 20px;
+  }
+</style>
+</head>
+<body>
+
+  <audio id="background-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+  </audio>
+
+  <button class="music-control" onclick="toggleMusic()" id="musicBtn">
+    <span id="icon">🎵</span>
+  </button>
+
+  <div class="carta">
+    <h1>Mi niña</h1>
+
+    <p>
+      Me siento, y siempre me he sentido, <span class="resaltado">orgulloso de ti</span>.  
+      Orgulloso porque, a pesar de las dificultades, aun cuando tu mundo parecía caerse,
+      cuando hubo gente que se burló, habló y chismeó de ti, nunca te detuviste.
+    </p>
+
+    <p>
+      Eres una mujer fuerte. Siempre te mantuviste en pie como una guerrera,
+      la mejor guerrera de Dios. Yo vi tus peleas: las mentales, las sentimentales,
+      tus luchas contra el pecado y contra la opresión de quienes intentaron apagarte.
+      Y aun así, nunca echaste para atrás.
+    </p>
+
+    <p>
+      Nunca olvides que eres una gran mujer. No importa de quién venga ni lo que digan:
+      nunca dejes de hacerte valer. Dios y yo, más que nadie, sabemos todo lo que peleaste
+      para graduarte. Sé que esto es solo el comienzo para ti… pero es un comienzo hermoso,
+      el inicio de tu propia historia.
+    </p>
+
+    <div class="corazon">🫂❤️🤍</div>
+
+    <div class="firma">
+      Con todo mi amor,<br>
+      <strong>Tu gatito</strong>
+    </div>
+  </div>
+
+  <script>
+    function toggleMusic() {
+      var music = document.getElementById("background-music");
+      var icon = document.getElementById("icon");
+      
+      if (music.paused) {
+        music.play();
+        icon.innerHTML = "⏸️"; // Cambia icono a pausa
+      } else {
+        music.pause();
+        icon.innerHTML = "🎵"; // Cambia icono a nota musical
+      }
+    }
+  </script>
+
+</body>
+</html>
